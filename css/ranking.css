@@ -1,0 +1,65 @@
+/**
+ * css/ranking.css
+ * Propietari: Joan (joanosunaa)
+ * Estils de la pantalla del rànquing.
+ */
+
+/* min-width: 0 deixa que la targeta s'encongeixi dins la graella:
+   si la taula no hi cap, fa scroll dins de .ranking__scroll i no a la pàgina */
+.ranking-card { max-width: 46rem; min-width: 0; }
+
+.ranking__scroll { margin: var(--space) 0; overflow-x: auto; }
+
+.ranking__table { width: 100%; border-collapse: collapse; }
+
+.ranking__table th,
+.ranking__table td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid #17203322;
+  text-align: left;
+}
+
+.ranking__table thead th {
+  color: var(--color-primary);
+  font-size: .8rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.ranking__pos { width: 3rem; font-weight: 700; }
+
+/* La fila de la partida que acabes de jugar queda ressaltada */
+.ranking__row--latest { background: #4338ca14; font-weight: 650; }
+
+.ranking__empty {
+  margin: var(--space) 0;
+  padding: var(--space);
+  border-radius: calc(var(--radius) / 2);
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.ranking__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.ranking__open { margin-top: var(--space); width: 100%; }
+
+/* Text només per a lectors de pantalla */
+.ranking__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 34rem) {
+  .ranking__table th:nth-child(3),
+  .ranking__table td:nth-child(3) { display: none; }
+
+  /* Cel·les més estretes perquè la taula càpiga a 360 px */
+  .ranking__table th,
+  .ranking__table td { padding: .6rem .35rem; }
+  .ranking__table thead th { letter-spacing: 0; }
+  .ranking__pos { width: 2rem; }
+}

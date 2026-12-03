@@ -1,4 +1,4 @@
-/*
+/**
  * game.js
  * Propietari: Pol (polserrano)
  * Joc principal i gestió de preguntes.
@@ -16,6 +16,7 @@ const QUESTIONS_PER_GAME = 5;
 // Textos de l'última partida de cada categoria (només en memòria).
 const lastGameTexts = {};
 
+/** Cancel·la l'avanç automàtic pendent després d'esgotar el temps. */
 function cancelGameAdvance() {
   clearTimeout(gameAdvanceTimeout);
   gameAdvanceTimeout = null;
@@ -138,7 +139,7 @@ function renderQuestion() {
   time.hidden = false;
   if (timer) { timer.hidden = true; }
   time.textContent = "Temporitzador encara no disponible.";
-  // La integració és opcional fins que Guillem porti timer.js a test.
+  // Si timer.js no s'ha carregat, el joc funciona igualment sense temps.
   if (typeof startTimer === "function") {
     const seconds = typeof TIME_PER_QUESTION === "number" ? TIME_PER_QUESTION : 15;
     startTimer(seconds, function (remaining) {
@@ -174,7 +175,7 @@ function answerQuestion(chosenText) {
   if (typeof stopTimer === "function") { stopTimer(); }
   const isCorrect = checkAnswer(question, chosenText);
   if (isCorrect) { gameState.score++; }
-  // chosen i correct són els textos de les opcions; category és la clau del banc.
+  // chosen i correct són els textos de les opcions (no la posició).
   gameState.answers.push({
     text: question.text, chosen: chosenText, correct: question.answer, isCorrect: isCorrect
   });
@@ -210,6 +211,10 @@ function answerQuestion(chosenText) {
   }
 }
 
+/**
+ * Passa a la pregunta següent o, si era l'última, acaba la partida
+ * i envia el resultat a showResults() (results.js).
+ */
 function nextQuestion() {
   if (!gameState.active || !gameState.answered) { return; }
   cancelGameAdvance();
@@ -227,6 +232,7 @@ function nextQuestion() {
   }
 }
 
+/** Connecta els botons "Següent" i "Tornar als tipus" quan la pàgina és a punt. */
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("game-next").addEventListener("click", nextQuestion);
   document.getElementById("game-back").addEventListener("click", function () {

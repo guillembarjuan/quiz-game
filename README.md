@@ -24,6 +24,7 @@ quiz-game/
 │   ├── access.css      # Joan
 │   ├── game.css        # Pol
 │   ├── results.css     # Miquel
+│   ├── ranking.css     # Joan
 │   └── timer.css       # Guillem
 ├── js/
 │   ├── questions.js    # Miquel
@@ -31,6 +32,7 @@ quiz-game/
 │   ├── access.js       # Joan
 │   ├── game.js         # Pol
 │   ├── results.js      # Miquel
+│   ├── ranking.js      # Pol
 │   └── main.js         # Guillem
 └── docs/
     ├── requisits.md    # Miquel
