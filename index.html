@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/game.css">
   <link rel="stylesheet" href="css/results.css">
   <link rel="stylesheet" href="css/timer.css">
+  <link rel="stylesheet" href="css/ranking.css">
 </head>
 <body>
   <main>
@@ -44,6 +45,7 @@
           <p>Tria un tipus de preguntes.</p>
         </header>
         <div id="category-list" aria-label="Tipus de preguntes"></div>
+        <button id="btn-ranking-types" class="btn ranking__open" type="button" data-ranking-open>Veure rànquing</button>
       </div>
     </section>
 
@@ -85,6 +87,41 @@
         <div class="results__actions">
           <button id="btn-restart" class="btn btn--primary">Tornar a jugar</button>
           <button id="btn-exit" class="btn">Sortir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PANTALLA screen-ranking (propietari: Joan) ===== -->
+
+    <section class="screen" id="screen-ranking">
+      <div class="card ranking-card">
+        <header>
+          <p class="access-eyebrow">Quiz Trivial</p>
+          <h2 id="ranking-title" tabindex="-1">Rànquing de partides</h2>
+          <p>Les 10 millors puntuacions d'aquest navegador.</p>
+        </header>
+
+        <p id="ranking-empty" class="ranking__empty">Encara no hi ha cap partida. Juga i apareixeràs aquí!</p>
+
+        <div class="ranking__scroll">
+          <table id="ranking-table" class="ranking__table" hidden>
+            <caption class="ranking__sr">Les millors puntuacions</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Jugador</th>
+                <th scope="col">Tipus</th>
+                <th scope="col">Encerts</th>
+                <th scope="col">Data</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+
+        <div class="ranking__actions">
+          <button id="btn-ranking-back" class="btn btn--primary" type="button">Tornar</button>
+          <button id="btn-ranking-clear" class="btn" type="button">Esborrar rànquing</button>
         </div>
       </div>
     </section>
