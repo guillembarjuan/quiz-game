@@ -111,7 +111,9 @@ Normes:
 |--------|-------|-----------|
 | v1.0 | Publicada (11/11) | Estructura inicial del projecte i README |
 | v1.1 | Publicada (12/11) | Accés (nom i tipus), joc i preguntes, amb el mockup i els estils base |
-| v1.2 | Prevista (12/11) | Resultats, tornar a jugar i temporitzador |
+| v1.2 | Publicada (12/11, tag a5c332d) | Resultats, tornar a jugar i temporitzador |
+| v1.3 | Publicada (26/11, tag e906488) | Mockup professional, preguntes aleatòries i banc ampliat |
+| v1.4 | Publicada (3/12) | Rànquing de partides amb localStorage |
 
 ## 6. Normes de commits
 

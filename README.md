@@ -62,13 +62,15 @@ Exemples:
 - `fix(game): corregeix el recompte de respostes correctes`
 - `docs(readme): actualitza el flux de branques`
 
-## Versions previstes
+## Versions
 
-| Versió | Contingut |
-|--------|-----------|
-| v1.0 | Estructura del projecte |
-| v1.1 | Accés (nom i tipus) + joc + preguntes |
-| v1.2 | Resultats + tornar a jugar + temps |
+| Versió | Estat | Contingut |
+|--------|-------|-----------|
+| v1.0 | Publicada | Estructura del projecte |
+| v1.1 | Publicada | Accés (nom i tipus) + joc + preguntes |
+| v1.2 | Publicada (tag a5c332d) | Resultats + tornar a jugar + temps |
+| v1.3 | Publicada (tag e906488) | Mockup professional + preguntes aleatòries + banc ampliat |
+| v1.4 | Publicada | Rànquing de partides amb localStorage |
 
 ## Com executar-lo
 
