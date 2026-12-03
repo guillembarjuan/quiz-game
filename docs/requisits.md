@@ -46,3 +46,17 @@
 
 * **Mida del grup:** L'enunciat original especifica equips de 3 persones, però som un equip de 4 membres (Guillem, Miquel, Joan i Pol). Hem adaptat el repartiment de tasques.
 * **Incongruència en la plantilla:** La plantilla de l'enunciat fa referència a una *calculadora i conversor de divises*, la qual cosa no concorda amb la temàtica del joc Trivial. S'ha assumit el Trivial com a requisit principal.
+
+
+## Rànquing de partides
+
+
+El joc guarda les millors partides en un rànquing local.
+
+
+- Cada partida acabada es desa al `localStorage` del navegador amb el nom del jugador, el tipus de preguntes, els encerts, el total i la data.
+- El rànquing mostra les 10 millors partides, ordenades per percentatge d'encerts de més a menys. En cas d'empat, passa primer la partida més antiga.
+- En acabar una partida, la pantalla de resultats indica la posició aconseguida o si no s'ha entrat al top 10.
+- Es pot veure el rànquing des de la pantalla de tipus de preguntes i des de la pantalla de resultats.
+- El jugador pot esborrar el rànquing amb el botó "Esborrar rànquing".
+- Les dades són locals: cada navegador té el seu propi rànquing.
