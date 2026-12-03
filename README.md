@@ -73,3 +73,11 @@ Exemples:
 ## Com executar-lo
 
 No cal instal·lar res: obre `index.html` amb el navegador.
+
+## Rànquing
+
+
+El joc desa les 10 millors partides al `localStorage` del navegador, a la clau `quizRanking`. La lògica és a `js/ranking.js` i la pantalla a `css/ranking.css`.
+
+
+Es pot consultar des de la pantalla de tipus de preguntes i des dels resultats. Com que les dades són locals, cada navegador i cada dispositiu té el seu propi rànquing.
