@@ -58,6 +58,17 @@ function showResults(result) {
     listEl.appendChild(itemDiv);
   });
 
+  // 3b. Desar la partida al rànquing i mostrar la posició aconseguida
+const rankingEl = document.getElementById("results-ranking");
+if (typeof Ranking !== "undefined") {
+const position = Ranking.add(result);
+if (rankingEl) {
+rankingEl.textContent = position
+? `Has quedat al lloc ${position} del rànquing!`
+: "Aquesta vegada no has entrat al top 10 del rànquing.";
+}
+}
+
   // 4. Mostrar la pantalla de resultats
   showScreen("screen-results");
 }
