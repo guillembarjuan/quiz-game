@@ -88,3 +88,10 @@
   justify-content: center;
   margin-top: 1rem;
 }
+
+.results__ranking {
+margin-bottom: 1rem;
+text-align: center;
+font-weight: 600;
+color: var(--color-primary, #4338ca);
+}
