@@ -74,6 +74,19 @@ Una tasca està feta quan:
 | Anàlisi de requisits (`docs/requisits.md`) | miguelvico | dev/miquel |
 | Integració a `test`, PR a `main` i tag v1.2 | guillembarjuan | dev/guillem |
 
+### Sprint 2 (30/11 - 6/12): Segon seguiment
+
+**Objectiu:** afegir el rànquing de partides demanat pel professor i revisar organització, desenvolupament i pàgines.
+
+| Tasca | Responsable | Branca | PR |
+|-------|-------------|--------|----|
+| Rànquing lògica | polserrano | feature/ranking-logica | pendent |
+| Rànquing pantalla | joanosunaa | feature/ranking-pantalla | pendent |
+| Rànquing integració i documentació | MiguelVico | feature/ranking-integracio | pendent |
+| Integració a test i versió v1.4 | guillembarjuan | test | pendent |
+
+> **Feedback del primer seguiment:** el professor ens va demanar un mockup professional, preguntes aleatòries a cada partida i tenir el Project amb les tasques futures. Ho vam fer i ens ho va validar com a molt bé.
+
 ## 4. Flux de Git
 
 | Branca | Ús |
