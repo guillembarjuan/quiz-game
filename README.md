@@ -62,7 +62,7 @@ Exemples:
 - `fix(game): corregeix el recompte de respostes correctes`
 - `docs(readme): actualitza el flux de branques`
 
-## Versions previstes
+## Versions
 
 | Versió | Estat | Contingut |
 |--------|-------|-----------|
