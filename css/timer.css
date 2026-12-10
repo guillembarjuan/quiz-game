@@ -7,11 +7,10 @@
 #timer {
   /*
    * Colors propis del temporitzador, derivats de les variables de base.css.
-   * base.css no té color de perill: fem servir el mateix vermell que
-   * game.css per a les respostes errònies.
+   * El color de perill és el token --color-danger de base.css.
    */
   --timer-color-track: color-mix(in srgb, var(--color-text) 10%, var(--color-surface));
-  --timer-color-danger: #b42332;
+  --timer-color-danger: var(--color-danger);
 
   display: flex;
   align-items: center;
