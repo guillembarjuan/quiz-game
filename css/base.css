@@ -9,6 +9,13 @@
   --color-bg: #f4f5fb;
   --color-text: #172033;
   --color-surface: #ffffff;
+  /* Colors d'encert i error (Sprint 3). */
+  --color-success: #147a45;
+  --color-success-bg: #e6f7ee;
+  --color-success-text: #115c35;
+  --color-danger: #b42332;
+  --color-danger-bg: #fff0f0;
+  --color-danger-text: #8c1b28;
   --radius: 1rem;
   --space: 1rem;
 }
