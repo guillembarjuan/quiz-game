@@ -9,7 +9,7 @@
 .game-category {
   color: var(--color-primary);
   font-weight: 750;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 .game-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
@@ -20,13 +20,13 @@
 .game-option { justify-content: flex-start; text-align: left; overflow-wrap: anywhere; }
 /* El text del feedback acompanya els colors per no dependre només del color. */
 .game-option.disabled { opacity: 1; cursor: default; color: var(--color-text); border-color: #cbd0df; }
-.game-option.correct { background: #e6f7ee; border-color: #147a45; color: #115c35; }
-.game-option.wrong { background: #fff0f0; border-color: #b42332; color: #8c1b28; }
+.game-option.correct { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success-text); }
+.game-option.wrong { background: var(--color-danger-bg); border-color: var(--color-danger); color: var(--color-danger-text); }
 .game-option:disabled:hover { filter: none; }
 .game-feedback { min-height: 3rem; margin-block: 1rem; font-weight: 650; }
 .game-back { margin-top: 1.25rem; font-size: .9rem; }
 #game-error:empty { display: none; }
-#game-error { color: #8c1b28; font-weight: 650; }
-@media (min-width: 40rem) {
+#game-error { color: var(--color-danger-text); font-weight: 650; }
+@media (min-width: 48rem) {
   #game-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
