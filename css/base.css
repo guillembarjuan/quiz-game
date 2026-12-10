@@ -36,8 +36,15 @@ h1, h2, p { margin-top: 0; }
 /* main.js activa una sola pantalla amb la classe active. */
 .screen { display: none; min-height: 100vh; padding: var(--space); }
 .screen.active { display: grid; place-items: center; }
+/*
+ * min-width: 0 deixa que la targeta s'encongeixi dins la graella de .screen
+ * i overflow-wrap: anywhere talla les paraules molt llargues (p. ex. un nom
+ * de 20 lletres sense espais) perquè no surtin de la targeta a 360 px.
+ */
 .card {
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   max-width: 42rem;
   padding: calc(var(--space) * 1.5);
   border-radius: var(--radius);
