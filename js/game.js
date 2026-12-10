@@ -7,12 +7,14 @@
 // Estat propi del joc: no modifica el banc compartit de Miquel.
 const gameState = {
   name: "", category: null, questions: [], index: 0,
-  score: 0, answers: [], answered: false, active: false, turn: 0
+  score: 0, points: 0, remaining: 0, hintUsed: false,
+  answers: [], answered: false, active: false, turn: 0
 };
 let gameAdvanceTimeout = null;
 
 // Preguntes per partida. Si la categoria en té menys, es fan servir totes.
 const QUESTIONS_PER_GAME = 5;
+
 // Textos de l'última partida de cada categoria (només en memòria).
 const lastGameTexts = {};
 
@@ -85,14 +87,14 @@ function startGame(name, categoryKey) {
 
   // Validem les dades abans de començar per evitar una pantalla buida.
   if (!category || !Array.isArray(category.questions) || !category.questions.length ||
-      !category.questions.every(function (question) {
-        return question && typeof question.text === "string" &&
-          Array.isArray(question.options) && question.options.length === 4 &&
-          question.options.every(function (option) { return typeof option === "string"; }) &&
-          // Es valida pel text: dues opcions iguals farien ambigua la resposta.
-          new Set(question.options).size === 4 &&
-          Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4;
-      })) {
+    !category.questions.every(function (question) {
+      return question && typeof question.text === "string" &&
+        Array.isArray(question.options) && question.options.length === 4 &&
+        question.options.every(function (option) { return typeof option === "string"; }) &&
+        // Es valida pel text: dues opcions iguals farien ambigua la resposta.
+        new Set(question.options).size === 4 &&
+        Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4;
+    })) {
     error.textContent = "Aquesta categoria no existeix o encara no té preguntes vàlides.";
     document.getElementById("game-back").focus();
     return;
@@ -100,7 +102,8 @@ function startGame(name, categoryKey) {
 
   Object.assign(gameState, {
     name: name, category: categoryKey, questions: pickGameQuestions(categoryKey, category.questions),
-    index: 0, score: 0, answers: [], answered: false, active: true
+    index: 0, score: 0, points: 0, remaining: 0, hintUsed: false,
+    answers: [], answered: false, active: true
   });
   document.getElementById("game-category").textContent = category.label;
   content.hidden = false;
@@ -113,13 +116,17 @@ function renderQuestion() {
   gameState.answered = false;
   const turn = ++gameState.turn;
   const question = gameState.questions[gameState.index];
-  document.getElementById("game-feedback").textContent = "";
+  const feedbackEl = document.getElementById("game-feedback");
+  feedbackEl.textContent = "";
+  delete feedbackEl.dataset.result;
   document.getElementById("game-next").hidden = true;
   document.getElementById("game-progress").textContent =
     "Pregunta " + (gameState.index + 1) + " de " + gameState.questions.length;
-  document.getElementById("game-score").textContent = "Punts: " + gameState.score;
+  document.getElementById("game-score").textContent = "Punts: " + gameState.points;
+
   const title = document.getElementById("game-question");
   title.textContent = question.text;
+
   const options = document.getElementById("game-options");
   options.replaceChildren();
   question.options.forEach(function (option) {
@@ -134,16 +141,20 @@ function renderQuestion() {
     options.appendChild(button);
   });
   title.focus();
+  updateHintButton();
+
   const time = document.getElementById("game-time");
   const timer = document.getElementById("timer");
   time.hidden = false;
   if (timer) { timer.hidden = true; }
   time.textContent = "Temporitzador encara no disponible.";
+
   // Si timer.js no s'ha carregat, el joc funciona igualment sense temps.
   if (typeof startTimer === "function") {
     const seconds = typeof TIME_PER_QUESTION === "number" ? TIME_PER_QUESTION : 15;
     startTimer(seconds, function (remaining) {
       if (gameState.active && turn === gameState.turn) {
+        gameState.remaining = remaining;
         time.textContent = "Temps restant: " + remaining + " s";
         // Guillem ja dibuixa el compte enrere: evitem dos comptadors visibles.
         const hasVisualTimer = timer && timer.querySelector(".timer__number");
@@ -161,6 +172,31 @@ function renderQuestion() {
   }
 }
 
+/** Mostra el botó 50:50 i l'activa només si encara es pot fer servir en aquesta pregunta. */
+function updateHintButton() {
+  const hint = document.getElementById("game-hint");
+  if (!hint) { return; }
+  hint.hidden = false;
+  hint.disabled = !gameState.active || gameState.answered || gameState.hintUsed;
+}
+
+/** Ajut 50:50: amaga dues respostes incorrectes. Només una vegada per partida. */
+function useHint() {
+  if (!gameState.active || gameState.answered || gameState.hintUsed) { return; }
+  const question = gameState.questions[gameState.index];
+  const buttons = Array.from(document.getElementById("game-options").querySelectorAll("button"));
+  const wrong = buttons.filter(function (button, index) {
+    return question.options[index] !== question.answer;
+  });
+  shuffle(wrong).slice(0, 2).forEach(function (button) { button.hidden = true; });
+  gameState.hintUsed = true;
+  updateHintButton();
+  const feedback = document.getElementById("game-feedback");
+  delete feedback.dataset.result;
+  feedback.textContent = "50:50: s'han eliminat dues respostes incorrectes.";
+  document.getElementById("game-question").focus();
+}
+
 /** Funció pura: compara el text triat amb el de la correcta. Es pot provar des de la consola. */
 function checkAnswer(question, chosenText) {
   return typeof chosenText === "string" && chosenText === question.answer;
@@ -171,14 +207,24 @@ function answerQuestion(chosenText) {
   if (!gameState.active || gameState.answered) { return; }
   const question = gameState.questions[gameState.index];
   if (chosenText !== null && question.options.indexOf(chosenText) === -1) { return; }
+
   gameState.answered = true;
   if (typeof stopTimer === "function") { stopTimer(); }
+
   const isCorrect = checkAnswer(question, chosenText);
   if (isCorrect) { gameState.score++; }
+
+  // Punts amb bonus pel temps restant (score.js). Si el temps s'ha esgotat, 0.
+  const earned = typeof Score !== "undefined" ?
+    Score.pointsFor(isCorrect, chosenText === null ? 0 : gameState.remaining) : (isCorrect ? 10 : 0);
+  gameState.points += earned;
+
   // chosen i correct són els textos de les opcions (no la posició).
   gameState.answers.push({
-    text: question.text, chosen: chosenText, correct: question.answer, isCorrect: isCorrect
+    text: question.text, chosen: chosenText, correct: question.answer,
+    isCorrect: isCorrect, points: earned
   });
+
   // Bloquegem totes les opcions abans de mostrar el feedback.
   const buttons = document.getElementById("game-options").querySelectorAll("button");
   buttons.forEach(function (button, index) {
@@ -193,15 +239,22 @@ function answerQuestion(chosenText) {
       button.textContent += " — La teva resposta";
     }
   });
-  document.getElementById("game-score").textContent = "Punts: " + gameState.score;
-  document.getElementById("game-feedback").textContent = chosenText === null ?
+
+  document.getElementById("game-score").textContent = "Punts: " + gameState.points;
+  const feedback = document.getElementById("game-feedback");
+  // data-result permet que css/animations.css (Joan) pinti cada cas de manera diferent.
+  feedback.dataset.result = chosenText === null ? "timeout" : isCorrect ? "correct" : "wrong";
+  feedback.textContent = chosenText === null ?
     "Temps esgotat. La resposta correcta és: " + question.answer :
-    isCorrect ? "Correcte! Has guanyat un punt." :
+    isCorrect ? "Correcte! Has guanyat " + earned + " punts." :
     "Incorrecte. La resposta correcta és: " + question.answer;
+  updateHintButton();
+
   const next = document.getElementById("game-next");
   next.textContent = gameState.index === gameState.questions.length - 1 ? "Veure resultats" : "Següent";
   next.hidden = false;
   next.focus();
+
   // Donem temps a llegir la correcta abans d'avançar en esgotar el temps.
   if (chosenText === null) {
     const turn = gameState.turn;
@@ -225,16 +278,23 @@ function nextQuestion() {
     gameState.active = false;
     gameState.turn++;
     if (typeof stopTimer === "function") { stopTimer(); }
+    // Millor puntuació (localStorage) abans de passar els resultats a results.js.
+    const saved = typeof Score !== "undefined" ?
+      Score.saveBest(gameState.name, gameState.points) : { best: null, isNewBest: false };
     showResults({
       name: gameState.name, category: gameState.category, score: gameState.score,
-      total: gameState.questions.length, answers: gameState.answers.slice()
+      total: gameState.questions.length, answers: gameState.answers.slice(),
+      points: gameState.points,
+      maxPoints: typeof Score !== "undefined" ? Score.maxPoints(gameState.questions.length) : null,
+      best: saved.best, isNewBest: saved.isNewBest
     });
   }
 }
 
-/** Connecta els botons "Següent" i "Tornar als tipus" quan la pàgina és a punt. */
+/** Connecta els botons "Següent", "50:50" i "Tornar als tipus" quan la pàgina és a punt. */
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("game-next").addEventListener("click", nextQuestion);
+  document.getElementById("game-hint").addEventListener("click", useHint);
   document.getElementById("game-back").addEventListener("click", function () {
     cancelGameAdvance();
     gameState.active = false;
