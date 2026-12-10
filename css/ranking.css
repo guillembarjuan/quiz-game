@@ -17,6 +17,16 @@
   padding: .65rem .75rem;
   border-bottom: 1px solid #17203322;
   text-align: left;
+  /* Capçaleres, punts i dates no es parteixen mai */
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* Només la columna del jugador es pot partir (noms llargs sense espais) */
+.ranking__table td:nth-child(2) {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .ranking__table thead th {
