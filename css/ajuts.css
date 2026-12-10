@@ -1,0 +1,8 @@
+/*
+ * ajuts.css
+ * Propietari: Pol (polserrano)
+ * Estils de l'ajut 50:50 del joc.
+ */
+
+.game-hint { margin-top: 1rem; }
+.game-hint:disabled { cursor: not-allowed; }
