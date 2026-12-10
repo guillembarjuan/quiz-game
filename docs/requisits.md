@@ -60,3 +60,9 @@ El joc guarda les millors partides en un rànquing local.
 - Es pot veure el rànquing des de la pantalla de tipus de preguntes i des de la pantalla de resultats.
 - El jugador pot esborrar el rànquing amb el botó "Esborrar rànquing".
 - Les dades són locals: cada navegador té el seu propi rànquing.
+
+## Puntuació i ajuts (Sprint 3)
+- Les respostes correctes donen 10 punts més un bonus d'1 punt per cada segon que queda (màxim 25).
+- La millor puntuació es desa al `localStorage` (clau `quizBestScore`) i es mostra a la pantalla de resultats.
+- Un ajut 50:50 d'un sol ús per partida elimina dues respostes incorrectes.
+- Les animacions es redueixen si l'usuari té activat `prefers-reduced-motion`.
