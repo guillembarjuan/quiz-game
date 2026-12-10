@@ -76,6 +76,36 @@ Exemples:
 
 No cal instal·lar res: obre `index.html` amb el navegador.
 
+## Com es juga
+
+
+Obre index.html amb el navegador (doble clic). No cal instal·lar res.
+Escriu el teu nom (màxim 20 caràcters) i prem **Començar**.
+Tria un tipus de preguntes: Esport, Menjar, Geografia o Ciència.
+Cada partida té 5 preguntes i cada pregunta té **15 segons**. Tria una resposta amb el ratolí o amb el teclat (Tab i Enter).
+En acabar veuràs el resum, els punts, la teva posició al rànquing i el detall de cada pregunta.
+Pots **tornar a jugar** o **sortir**.
+
+
+### Puntuació
+
+
+Una resposta correcta val **10 punts + 1 punt per cada segon que quedava** (màxim 25 per pregunta, 125 per partida).
+Una resposta incorrecta o amb el temps esgotat val 0 punts.
+La **millor puntuació** es desa al navegador (localStorage) i es mostra als resultats.
+
+
+### Ajut 50:50
+
+
+Un cop per partida pots prémer **50:50**: s'amaguen dues respostes incorrectes de la pregunta actual.
+
+
+### Accessibilitat
+
+
+Es pot jugar només amb el teclat, els missatges es llegeixen amb lector de pantalla i les animacions es redueixen si el sistema té activada l'opció de menys moviment.
+
 ## Rànquing
 
 
